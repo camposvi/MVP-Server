@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "aiosqlite>=0.22.1",
     "fastapi>=0.135.2",
-    "sqlalchemy>=2.0.48",
+    "sqlmodel>=0.0.37",
     "uvicorn>=0.42.0",
 ]
 [tool.fastapi]
