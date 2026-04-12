@@ -43,7 +43,7 @@ def list_products(
     current_user: CurrentUser,
     session: Session = Depends(get_session),
 ) -> list[ProductRow]:
-    """List products created by the authenticated user only."""
+    """List products."""
     statement = select(ProductRow)
     return list(session.exec(statement).all())
 
@@ -54,7 +54,7 @@ def delete_product(
     current_user: CurrentUser,
     session: Session = Depends(get_session),
 ) -> None:
-    """Delete one product if it exists and belongs to the authenticated user."""
+    """Delete one product if it exists."""
     db_product = session.get(ProductRow, product_id)
     if db_product is None:
         raise HTTPException(
@@ -62,11 +62,7 @@ def delete_product(
             detail=f"Product with id {product_id} not found",
         )
 
-    if db_product.created_by != current_user.id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Not allowed to delete this product",
-        )
+
 
     session.delete(db_product)
     session.commit()
