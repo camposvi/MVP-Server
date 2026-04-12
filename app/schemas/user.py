@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pydantic import ConfigDict
+from pydantic import ConfigDict, EmailStr, Field
 from sqlmodel import SQLModel
 
 
@@ -8,8 +8,10 @@ class UserCreate(SQLModel):
     """Body for POST /users — only these fields are accepted."""
 
     name: str
-    email: str
-    password: str
+    email: EmailStr
+    password: str = Field(
+        json_schema_extra={"format": "password"}
+    )
     birth_date: date
 
 
@@ -27,8 +29,10 @@ class UserOut(SQLModel):
 
 
 class LoginRequest(SQLModel):
-    email: str
-    password: str
+    email: EmailStr
+    password: str = Field(
+        json_schema_extra={"format": "password"}
+    )
 
 
 class Token(SQLModel):
