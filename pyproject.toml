@@ -12,6 +12,7 @@ dependencies = [
     "python-multipart>=0.0.20",
     "sqlmodel>=0.0.37",
     "uvicorn>=0.42.0",
+    "pydantic[email]>=2.7.0"
 ]
 [tool.fastapi]
 entrypoint = "app.main:app"
