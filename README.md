@@ -1,4 +1,4 @@
-readme server # API de usuários e produtos (PUC)
+ # API de usuários e produtos (PUC)
 
 API REST em **FastAPI** com **SQLModel** e **SQLite**: cadastro de usuários, autenticação por JWT (Bearer) e CRUD de produtos associados ao utilizador autenticado.
 
