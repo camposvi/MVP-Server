@@ -1,10 +1,7 @@
 
-from datetime import datetime, timezone
+from datetime import datetime
 from sqlmodel import Field, SQLModel
-
-
-def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+from app.config import utc_now
 
 class ProductBase(SQLModel):
     type: str
@@ -18,5 +15,5 @@ class Product(ProductBase, table = True):
 
     id: int | None = Field(default = None, primary_key = True)
     created_by: int = Field(foreign_key = "user.id")
-    created_at: datetime = Field(default_factory = _utc_now)
-    updated_at: datetime = Field(default_factory = _utc_now)
+    created_at: datetime = Field(default_factory = utc_now)
+    updated_at: datetime = Field(default_factory = utc_now)
